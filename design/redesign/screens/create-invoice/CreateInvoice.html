@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Invoice — Invoix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<style>
+  html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+  *::-webkit-scrollbar { display: none !important; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Go back"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Create Invoice</h1>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-xl">
+
+      <!-- Client Details -->
+      <section aria-labelledby="client-details-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="client-details-heading" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Client Details</h2>
+
+        <label
+          data-component-id="input-field-text"
+          data-component-type="input-field"
+          data-component-variant="text"
+          class="flex flex-col gap-gutter-xs w-full"
+        >
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Client Name / Company</span>
+          <input
+            type="text"
+            value="Northstar Labs"
+            placeholder="e.g. Acme Design Co."
+            class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          >
+        </label>
+
+        <label
+          data-component-id="input-field-text"
+          data-component-type="input-field"
+          data-component-variant="email"
+          class="flex flex-col gap-gutter-xs w-full"
+        >
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Client Email Address</span>
+          <input
+            type="email"
+            value="finance@northstarlabs.co"
+            placeholder="billing@client.com"
+            inputmode="email"
+            class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          >
+        </label>
+      </section>
+
+      <!-- Invoice Information -->
+      <section aria-labelledby="invoice-info-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="invoice-info-heading" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Invoice Information</h2>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Invoice No. (e.g., #001)</span>
+            <input
+              type="text"
+              value="#001"
+              class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Invoice Date</span>
+            <input
+              type="date"
+              value="2026-12-19"
+              class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Due Date Option</span>
+          <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+            <button type="button" class="py-gutter-sm px-gutter-sm rounded text-light-on-surface-variant font-label text-label-md text-center">
+              <span data-design-text-token="label-md">Due Immediately</span>
+            </button>
+            <button type="button" class="py-gutter-sm px-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md text-center">
+              <span data-design-text-token="label-md">Custom Due Date</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Due Date</span>
+          <input
+            type="date"
+            value="2026-12-28"
+            class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          >
+        </label>
+      </section>
+
+      <!-- Items & Services -->
+      <section aria-labelledby="items-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="items-heading" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Items &amp; Services</h2>
+          <button
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-high transition-colors duration-state-change"
+          >
+            <span class="font-label text-label-md" data-design-text-token="label-md">+ Add Item</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Line Item 1 -->
+          <div class="rounded bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-body-lg text-light-on-surface font-semibold" data-design-text-token="body-lg">Brand Identity System</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">1 x $2,200.00</span>
+            </div>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$2,200.00</span>
+          </div>
+
+          <!-- Line Item 2 -->
+          <div class="rounded bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-body-lg text-light-on-surface font-semibold" data-design-text-token="body-lg">UI Component Library</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 x $120.00</span>
+            </div>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$1,200.00</span>
+          </div>
+        </div>
+
+        <!-- Tax Rate -->
+        <label class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tax Rate (%)</span>
+          <input
+            type="number"
+            value="10"
+            min="0"
+            max="100"
+            inputmode="decimal"
+            class="w-24 text-right rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          >
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md shadow-md">
+      <div class="flex flex-col">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Amount:</span>
+        <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$3,740.00</span>
+      </div>
+
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Save &amp; Choose Template</span>
+      </button>
+    </footer>
+
+  </div>
+</body>
+</html>

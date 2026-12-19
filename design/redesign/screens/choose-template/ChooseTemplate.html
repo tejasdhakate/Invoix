@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Template — Invoix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<style>
+  html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+  *::-webkit-scrollbar { display: none !important; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Go back"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Choose Template</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Choose Template</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Select a layout style for your PDF invoice generation</p>
+      </div>
+
+      <!-- Template Options -->
+      <div id="template-options" class="flex flex-col gap-gutter-md">
+
+        <!-- Option 1: Classic Executive -->
+        <div
+          role="button"
+          tabindex="0"
+          data-template="classic"
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="template-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md cursor-pointer hover:border-light-primary transition-colors duration-state-change"
+        >
+          <!-- Mini-invoice preview -->
+          <div class="w-16 h-20 shrink-0 rounded-sm bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs" aria-hidden="true">
+            <div class="h-3 w-full rounded-sm bg-light-primary"></div>
+            <div class="h-1.5 w-8 bg-light-outline-variant"></div>
+            <div class="flex-1 border border-light-outline-variant flex flex-col justify-between p-gutter-xs">
+              <div class="h-1 w-full bg-light-outline-variant"></div>
+              <div class="h-1 w-full bg-light-outline-variant"></div>
+              <div class="h-1 w-3/4 bg-light-outline-variant"></div>
+            </div>
+          </div>
+
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Classic Executive</h2>
+              <span class="check-icon material-symbols-outlined text-title-lg text-light-outline-variant" aria-hidden="true">radio_button_unchecked</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Traditional business look with top headers and clear grid lines.</p>
+          </div>
+        </div>
+
+        <!-- Option 2: Modern Minimal (Selected) -->
+        <div
+          role="button"
+          tabindex="0"
+          data-template="minimal"
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="template-card bg-light-surface-container-low border-2 border-light-primary rounded-md p-gutter-lg flex items-start gap-gutter-md cursor-pointer transition-colors duration-state-change"
+        >
+          <!-- Mini-invoice preview -->
+          <div class="w-16 h-20 shrink-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col justify-between" aria-hidden="true">
+            <div class="flex items-center justify-between">
+              <div class="w-3 h-3 rounded-full bg-light-primary"></div>
+              <div class="h-1.5 w-5 bg-light-on-surface"></div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="h-1 w-full bg-light-outline-variant"></div>
+              <div class="h-1 w-4/5 bg-light-outline-variant"></div>
+            </div>
+            <div class="h-2 w-6 self-end rounded-sm bg-light-primary"></div>
+          </div>
+
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Modern Minimal</h2>
+              <span class="check-icon material-symbols-outlined text-title-lg text-light-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Clean, white-space heavy layout. Perfect for freelancers and agencies.</p>
+          </div>
+        </div>
+
+        <!-- Option 3: Compact Receipt -->
+        <div
+          role="button"
+          tabindex="0"
+          data-template="compact"
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="template-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md cursor-pointer hover:border-light-primary transition-colors duration-state-change"
+        >
+          <!-- Mini-invoice preview -->
+          <div class="w-16 h-20 shrink-0 rounded-sm bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs" aria-hidden="true">
+            <div class="h-2 w-8 mx-auto bg-light-on-surface"></div>
+            <div class="border-t border-dashed border-light-outline-variant"></div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="h-1 w-full bg-light-outline-variant"></div>
+              <div class="h-1 w-full bg-light-outline-variant"></div>
+              <div class="h-1 w-full bg-light-outline-variant"></div>
+              <div class="h-1 w-full bg-light-outline-variant"></div>
+            </div>
+            <div class="border-t border-dashed border-light-outline-variant mt-auto"></div>
+            <div class="h-1.5 w-8 self-end bg-light-primary"></div>
+          </div>
+
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Compact Receipt</h2>
+              <span class="check-icon material-symbols-outlined text-title-lg text-light-outline-variant" aria-hidden="true">radio_button_unchecked</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Condensed item view optimized for point-of-sale receipt style printing.</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md shadow-md">
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="w-full inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Apply Style &amp; Preview</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.template-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.template-card').forEach(c => {
+          c.classList.remove('bg-light-surface-container-low', 'border-2', 'border-light-primary');
+          c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant');
+          const icon = c.querySelector('.check-icon');
+          icon.textContent = 'radio_button_unchecked';
+          icon.classList.remove('text-light-primary');
+          icon.classList.add('text-light-outline-variant');
+          icon.style.fontVariationSettings = '';
+        });
+        card.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant');
+        card.classList.add('bg-light-surface-container-low', 'border-2', 'border-light-primary');
+        const icon = card.querySelector('.check-icon');
+        icon.textContent = 'check_circle';
+        icon.classList.remove('text-light-outline-variant');
+        icon.classList.add('text-light-primary');
+        icon.style.fontVariationSettings = "'FILL' 1";
+      });
+    });
+  </script>
+</body>
+</html>

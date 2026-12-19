@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Invoice — Invoix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<style>
+  html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+  *::-webkit-scrollbar { display: none !important; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Go back"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">View Invoice</h1>
+      </div>
+      <span
+        data-component-id="badge-warning"
+        data-component-type="badge"
+        data-component-variant="warning"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container"
+      >
+        <span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+      </span>
+    </header>
+
+    <!-- Invoice Sheet Preview -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28">
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+
+        <!-- Business Header & INVOICE Title -->
+        <header class="flex items-start justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md mb-gutter-xs">
+              <span data-design-text-token="title-md">SN</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Studio North</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">418 Market St, Suite 300</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">San Francisco, CA 94105</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">+1 (415) 555-0192</p>
+            <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Tax ID: US-EIN 84-2910482</p>
+          </div>
+
+          <div class="flex flex-col items-end gap-gutter-xs text-right">
+            <span class="font-headline text-headline-md text-light-primary tracking-tight" data-design-text-token="headline-md">INVOICE</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">#001</span>
+          </div>
+        </header>
+
+        <!-- Bill To & Due Date -->
+        <section class="grid grid-cols-[1fr_auto] gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant tracking-wider" data-design-text-token="label-sm">BILL TO:</span>
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Northstar Labs</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">finance@northstarlabs.co</span>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs text-right">
+            <span class="font-label text-label-sm text-light-on-surface-variant tracking-wider" data-design-text-token="label-sm">DUE DATE:</span>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Dec 28, 2026</span>
+          </div>
+        </section>
+
+        <!-- Line Items Table -->
+        <section aria-label="Invoice line items" class="flex flex-col">
+          <div class="flex items-center justify-between py-gutter-sm border-b border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant tracking-wider" data-design-text-token="label-sm">Item Description</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tracking-wider" data-design-text-token="label-sm">Price</span>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-md border-b border-light-outline-variant gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Brand Identity System</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">1 x $2,200.00</span>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$2,200.00</span>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-md border-b border-light-outline-variant gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">UI Component Library</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 x $120.00</span>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$1,200.00</span>
+          </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$3,400.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Tax Rate (10%)</span>
+            <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$340.00</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total Amount:</span>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">$3,740.00</span>
+          </div>
+        </section>
+
+      </article>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md grid grid-cols-2 gap-gutter-md shadow-md">
+      <button
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-high transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Share Invoice</span>
+      </button>
+
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Print / PDF</span>
+      </button>
+    </footer>
+
+  </div>
+</body>
+</html>

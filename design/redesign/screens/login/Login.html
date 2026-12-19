@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Invoix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<style>
+  html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+  *::-webkit-scrollbar { display: none !important; }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-gutter-xl">
+
+    <main class="flex-1 flex flex-col justify-center gap-gutter-xl py-gutter-xl">
+      <!-- Brand Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-14 h-14 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">receipt_long</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs mt-gutter-sm">
+          <h1 class="font-headline text-display-lg-mobile text-light-on-surface tracking-tight" data-design-text-token="display-lg-mobile">Invoix</h1>
+          <p class="font-label text-label-md text-light-primary tracking-wider" data-design-text-token="label-md">CREATE. SEND. GET PAID.</p>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">Sign in to manage your billings</p>
+      </header>
+
+      <!-- Auth Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+        <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault();">
+          <!-- Email Input -->
+          <label
+            data-component-id="input-field-icon"
+            data-component-type="input-field"
+            data-component-variant="with-icon"
+            class="flex flex-col gap-gutter-xs w-full"
+          >
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Address</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+              <input
+                type="email"
+                value="alex@studionorth.co"
+                placeholder="you@company.com"
+                inputmode="email"
+                autocomplete="email"
+                class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </div>
+          </label>
+
+          <!-- Password Input -->
+          <div class="flex flex-col gap-gutter-xs w-full">
+            <label
+              data-component-id="input-field-password"
+              data-component-type="input-field"
+              data-component-variant="password"
+              class="flex flex-col gap-gutter-xs w-full"
+            >
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                <input
+                  id="login-password"
+                  type="password"
+                  value="••••••••••••"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-10 py-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+                <button
+                  type="button"
+                  aria-label="Toggle password visibility"
+                  onclick="const i = document.getElementById('login-password'); i.type = i.type === 'password' ? 'text' : 'password';"
+                  class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <div class="flex justify-end mt-gutter-xs">
+              <a href="#forgot-password" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Forgot Password?</a>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-colors duration-state-change ease-state-change"
+          >
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-gutter-lg text-center flex items-center justify-center gap-gutter-xs">
+      <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Don't have an account?</span>
+      <a href="#sign-up" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Sign Up</a>
+    </footer>
+
+  </div>
+</body>
+</html>

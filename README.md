@@ -6,9 +6,23 @@ A modern Android invoice management application built for **freelancers, startup
 
 ---
 
-## 📸 Screenshots
+## 📸 Latest UI Redesign (Fern Green Edition)
 
-> **Important:** Create a folder named **`Screenshots`** in the root of your repository and place all screenshots inside it.
+See [`UI_REDESIGN.md`](UI_REDESIGN.md) for the full design overview and [`DESIGN.md`](DESIGN.md) for Material 3 light/dark tokens.  
+Interactive canvas: [Invoix Mobile App Redesign on Stitch](https://stitch.google.com/projects/2369342948795315331)
+
+![Invoix Redesigned Screens Showcase](Screenshots/redesign/invoix_all_screens_showcase.png)
+
+| Login | Dashboard | Create Invoice |
+| :---: | :---: | :---: |
+| ![Login](Screenshots/redesign/invoix_01_login.png) | ![Dashboard](Screenshots/redesign/invoix_02_dashboard.png) | ![Create Invoice](Screenshots/redesign/invoix_03_create_invoice.png) |
+
+| Choose Template | View Invoice | Settings |
+| :---: | :---: | :---: |
+| ![Choose Template](Screenshots/redesign/invoix_04_choose_template.png) | ![View Invoice](Screenshots/redesign/invoix_05_view_invoice.png) | ![Settings](Screenshots/redesign/invoix_06_settings.png) |
+
+<details>
+<summary>Previous App Screenshots</summary>
 
 | Splash | Login |
 |--------|-------|
@@ -25,6 +39,8 @@ A modern Android invoice management application built for **freelancers, startup
 | Settings | Business Profile |
 |----------|------------------|
 | ![Settings](Screenshots/Screenshot_2026-07-04-18-09-13-72_c5f5361a563263224581155b9d1ac766.jpg) | ![Business Profile](Screenshots/Screenshot_2026-07-04-18-09-20-88_c5f5361a563263224581155b9d1ac766.jpg) |
+
+</details>
 
 ---
 
@@ -66,7 +82,11 @@ A modern Android invoice management application built for **freelancers, startup
 Invoix
 │
 ├── app/
+├── design/redesign/
 ├── Screenshots/
+│   └── redesign/
+├── DESIGN.md
+├── UI_REDESIGN.md
 ├── README.md
 ├── gradle/
 └── build.gradle
