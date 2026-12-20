@@ -21,27 +21,6 @@ Interactive canvas: [Invoix Mobile App Redesign on Stitch](https://stitch.google
 | :---: | :---: | :---: |
 | ![Choose Template](Screenshots/redesign/invoix_04_choose_template.png) | ![View Invoice](Screenshots/redesign/invoix_05_view_invoice.png) | ![Settings](Screenshots/redesign/invoix_06_settings.png) |
 
-<details>
-<summary>Previous App Screenshots</summary>
-
-| Splash | Login |
-|--------|-------|
-| ![Splash](Screenshots/Screenshot_2026-07-04-18-09-51-57_c5f5361a563263224581155b9d1ac766.jpg) | ![Login](Screenshots/Screenshot_2026-07-04-18-09-54-65_c5f5361a563263224581155b9d1ac766.jpg) |
-
-| Register | Forgot Password |
-|-----------|-----------------|
-| ![Register](Screenshots/Screenshot_2026-07-04-18-10-00-19_c5f5361a563263224581155b9d1ac766.jpg) | ![Forgot Password](Screenshots/Screenshot_2026-07-04-18-10-00-19_c5f5361a563263224581155b9d1ac766.jpg) |
-
-| Dashboard | Create Invoice |
-|------------|----------------|
-| ![Dashboard](Screenshots/Screenshot_2026-07-04-18-09-02-17_c5f5361a563263224581155b9d1ac766.jpg) | ![Invoice](Screenshots/Screenshot_2026-07-04-18-09-07-10_c5f5361a563263224581155b9d1ac766.jpg) |
-
-| Settings | Business Profile |
-|----------|------------------|
-| ![Settings](Screenshots/Screenshot_2026-07-04-18-09-13-72_c5f5361a563263224581155b9d1ac766.jpg) | ![Business Profile](Screenshots/Screenshot_2026-07-04-18-09-20-88_c5f5361a563263224581155b9d1ac766.jpg) |
-
-</details>
-
 ---
 
 # ✨ Features
