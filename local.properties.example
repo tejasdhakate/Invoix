@@ -1,0 +1,15 @@
+# Copy your real values into local.properties (which is in .gitignore).
+# NEVER commit local.properties or real API keys to GitHub.
+
+# Android SDK location (Android Studio sets this automatically)
+# sdk.dir=C\:\\Users\\YourName\\AppData\\Local\\Android\\Sdk
+
+# Example: Future third-party API keys (read via BuildConfig in app/build.gradle.kts)
+# Note: Only put client-safe/restricted keys here; private keys belong on a backend server.
+MY_API_KEY=your_api_key_here
+
+# Example: Release signing credentials for Play Store production builds
+# RELEASE_STORE_FILE=secrets/invoix-release.jks
+# RELEASE_STORE_PASSWORD=your_store_password
+# RELEASE_KEY_ALIAS=your_key_alias
+# RELEASE_KEY_PASSWORD=your_key_password

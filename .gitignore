@@ -1,6 +1,5 @@
 *.iml
 .gradle
-/local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -12,7 +11,25 @@
 /captures
 .externalNativeBuild
 .cxx
+
+# Ignore local configuration, API keys & secrets
 local.properties
-# Ignore local credential files
+.env
+.env.*
+secrets/
 secrets.xml
-local.properties
+**/res/values/secrets.xml
+
+# Ignore Firebase config (use app/google-services.json.example as template)
+app/google-services.json
+
+# Ignore Android signing keys & release credentials
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# Ignore built APKs / App Bundles (they embed compiled config/keys)
+*.apk
+*.aab
+
