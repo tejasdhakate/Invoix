@@ -64,7 +64,7 @@ Interactive canvas: [Invoix Mobile App Redesign on Stitch](https://stitch.google
 🏫 Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU)
 
 - GitHub: https://github.com/tejasdhakate62-dev
-- Portfolio: https://tejasdhakate62-dev.github.io
+- Portfolio: https://tejasdhakate.vercel.app/
 - Email: tejasdhakate62@gmail.com
 
 ---
