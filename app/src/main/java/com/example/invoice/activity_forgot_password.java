@@ -23,17 +23,9 @@ public class activity_forgot_password extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_forgot_password);
-
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), true);
 
         etResetEmail = findViewById(R.id.etResetEmail);
         btnResetPassword = findViewById(R.id.btnResetPassword);

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Semantic Roles (Dark Mode) -->
+    <color name="invoix_bg">#12240A</color>
+    <color name="invoix_surface">#12240A</color>
+    <color name="invoix_surface_card">#1D3810</color>
+    <color name="invoix_surface_low">#182F0D</color>
+    <color name="invoix_surface_nav">#182F0D</color>
+
+    <color name="invoix_primary">#86C65C</color>
+    <color name="invoix_on_primary">#12240A</color>
+    <color name="invoix_primary_container">#57A02B</color>
+    <color name="invoix_on_primary_container">#12240A</color>
+
+    <color name="invoix_secondary">#BCE29F</color>
+    <color name="invoix_on_secondary">#12240A</color>
+    <color name="invoix_secondary_container">#234512</color>
+    <color name="invoix_on_secondary_container">#E8F6DC</color>
+
+    <color name="invoix_text_primary">#E8F6DC</color>
+    <color name="invoix_text_secondary">#BCE29F</color>
+    <color name="invoix_text_muted">#93B978</color>
+
+    <color name="invoix_outline">#86C65C</color>
+    <color name="invoix_outline_subtle">#355E1E</color>
+    <color name="invoix_divider">#2B4F17</color>
+
+    <!-- Semantic Status -->
+    <color name="invoix_success_text">#BCE29F</color>
+    <color name="invoix_success_bg">#284C16</color>
+    <color name="invoix_pending_text">#FCE6B8</color>
+    <color name="invoix_pending_bg">#593600</color>
+    <color name="invoix_error_text">#F29B96</color>
+    <color name="invoix_error_bg">#5B1410</color>
+
+    <color name="invoix_ripple">#3386C65C</color>
+    <color name="invoix_ripple_light">#3312240A</color>
+</resources>

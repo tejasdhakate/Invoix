@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/invoix_bg"
     tools:context=".activity_splash">
 
-    <!-- Center Branding Container (Logo + App Name) -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -17,38 +15,51 @@
         android:gravity="center"
         android:layout_centerInParent="true">
 
-        <!-- Invoix Brand Logo -->
-        <ImageView
-            android:id="@+id/ivSplashLogo"
-            android:layout_width="140dp"
-            android:layout_height="140dp"
-            android:layout_marginBottom="16dp"
-            android:contentDescription="@string/desc_app_logo"
-            android:src="@drawable/invoix_logo"
-            tools:srcCompat="@drawable/invoix_logo" />
+        <FrameLayout
+            android:layout_width="116dp"
+            android:layout_height="116dp"
+            android:background="@drawable/card_background"
+            android:padding="18dp"
+            android:layout_marginBottom="20dp">
 
-        <!-- Bold Title Typography -->
+            <ImageView
+                android:id="@+id/ivSplashLogo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/desc_app_logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/invoix_logo"
+                tools:srcCompat="@drawable/invoix_logo" />
+        </FrameLayout>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_title_invoix"
             android:textSize="38sp"
             android:textStyle="bold"
-            android:textColor="#1A1C29" />
+            android:letterSpacing="-0.02"
+            android:textColor="@color/invoix_text_primary" />
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_tagline"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/invoix_primary"
+            android:letterSpacing="0.18"
+            android:layout_marginTop="6dp" />
     </LinearLayout>
 
-    <!-- Bottom Tagline Container -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/app_tagline"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:textColor="#7A7E85"
-        android:letterSpacing="0.2"
+        android:text="Material 3 · Fern Green Edition"
+        android:textSize="11sp"
+        android:textColor="@color/invoix_text_muted"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="48dp" />
+        android:layout_marginBottom="40dp" />
 
 </RelativeLayout>

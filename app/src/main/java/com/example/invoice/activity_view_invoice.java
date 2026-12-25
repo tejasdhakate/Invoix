@@ -50,20 +50,12 @@ public class activity_view_invoice extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_view_invoice);
-
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), false);
 
         // Retrieve Invoice from Intent
-        invoice = (Invoice) getIntent().getSerializableExtra("INVOICE");
+        invoice = CompatHelper.getSerializableExtra(getIntent(), "INVOICE", Invoice.class);
         if (invoice == null) {
             Toast.makeText(this, "Failed to load invoice details.", Toast.LENGTH_SHORT).show();
             finish();
@@ -243,24 +235,24 @@ public class activity_view_invoice extends AppCompatActivity {
         String template = invoice.getTemplate() != null ? invoice.getTemplate().toLowerCase() : "classic";
         switch (template) {
             case "minimal":
-                // Minimal: Dark charcoal accents, no header color, clean typography
-                tvViewInvoiceTitle.setTextColor(Color.parseColor("#212121"));
-                vHeaderDivider.setBackgroundColor(Color.parseColor("#E0E0E0"));
-                tvViewTotalAmount.setTextColor(Color.parseColor("#212121"));
+                // Minimal: Deep forest accents, subtle sage divider
+                tvViewInvoiceTitle.setTextColor(getResources().getColor(R.color.invoix_text_primary, getTheme()));
+                vHeaderDivider.setBackgroundColor(getResources().getColor(R.color.invoix_outline_subtle, getTheme()));
+                tvViewTotalAmount.setTextColor(getResources().getColor(R.color.invoix_text_primary, getTheme()));
                 break;
             case "compact":
-                // Compact: Tight padding, dense font styling
+                // Compact: Tight padding, dark pine accents
                 llInvoiceSheet.setPadding(12, 12, 12, 12);
-                tvViewInvoiceTitle.setTextColor(Color.parseColor("#424242"));
-                vHeaderDivider.setBackgroundColor(Color.parseColor("#9E9E9E"));
-                tvViewTotalAmount.setTextColor(Color.parseColor("#424242"));
+                tvViewInvoiceTitle.setTextColor(getResources().getColor(R.color.invoix_text_secondary, getTheme()));
+                vHeaderDivider.setBackgroundColor(getResources().getColor(R.color.invoix_divider, getTheme()));
+                tvViewTotalAmount.setTextColor(getResources().getColor(R.color.invoix_text_secondary, getTheme()));
                 break;
             case "classic":
             default:
-                // Classic: Royal blue accents
-                tvViewInvoiceTitle.setTextColor(Color.parseColor("#1976D2"));
-                vHeaderDivider.setBackgroundColor(Color.parseColor("#1976D2"));
-                tvViewTotalAmount.setTextColor(Color.parseColor("#1976D2"));
+                // Classic: Fern green accents
+                tvViewInvoiceTitle.setTextColor(getResources().getColor(R.color.invoix_primary, getTheme()));
+                vHeaderDivider.setBackgroundColor(getResources().getColor(R.color.invoix_primary, getTheme()));
+                tvViewTotalAmount.setTextColor(getResources().getColor(R.color.invoix_primary, getTheme()));
                 break;
         }
     }
@@ -285,11 +277,11 @@ public class activity_view_invoice extends AppCompatActivity {
 
     private String getInvoiceHtml() {
         String template = invoice.getTemplate() != null ? invoice.getTemplate().toLowerCase() : "classic";
-        String color = "#1976D2"; // Classic
+        String color = "#3B6E1D"; // Classic Fern Green
         if (template.equals("minimal")) {
-            color = "#212121";
+            color = "#12240A";
         } else if (template.equals("compact")) {
-            color = "#424242";
+            color = "#234512";
         }
 
         String currencySymbol = LocalDatabaseHelper.getCurrencySymbol(this);
@@ -346,7 +338,7 @@ public class activity_view_invoice extends AppCompatActivity {
                 "  <tbody>" + itemsHtml.toString() + "</tbody>" +
                 "</table>" +
                 "<div class='total'>" +
-                "  <div style='font-size:12px; color:#757575; font-weight:normal; margin-bottom:6px;'>Status: <span style='font-weight:bold; color:" + (invoice.getStatus() != null && invoice.getStatus().startsWith("Paid") ? "#2E7D32" : "#C62828") + ";'>" + (invoice.getStatus() != null ? invoice.getStatus() : "Pending") + "</span></div>" +
+                "  <div style='font-size:12px; color:#496339; font-weight:normal; margin-bottom:6px;'>Status: <span style='font-weight:bold; color:" + (invoice.getStatus() != null && invoice.getStatus().startsWith("Paid") ? "#234512" : "#7A4600") + ";'>" + (invoice.getStatus() != null ? invoice.getStatus() : "Pending") + "</span></div>" +
                 "  <div style='font-size:12px; font-weight:normal; color:#757575;'>Tax Rate: " + String.format(Locale.getDefault(), "%.1f%%", invoice.getTaxRate()) + "</div>" +
                 "  <div style='margin-top:8px; font-size:18px;'>Total Amount: " + String.format(Locale.getDefault(), "%s%.2f", currencySymbol, invoice.getTotalAmount()) + "</div>" +
                 "</div>" +

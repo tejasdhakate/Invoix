@@ -15,23 +15,18 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:padding="20dp">
 
-        <!-- Top Spacer for centering balance -->
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <!-- Title & Subtitle -->
         <TextView
             android:id="@+id/tvBizTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Setup Your Business"
-            android:textSize="28sp"
+            android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="?android:attr/textColorPrimary" />
+            android:letterSpacing="-0.02"
+            android:textColor="@color/invoix_text_primary"
+            android:layout_marginTop="16dp" />
 
         <TextView
             android:id="@+id/tvBizSubtitle"
@@ -39,36 +34,35 @@
             android:layout_height="wrap_content"
             android:text="These details will appear on your issued invoices."
             android:textSize="14sp"
-            android:textColor="?android:attr/textColorSecondary"
+            android:textColor="@color/invoix_text_secondary"
             android:gravity="center"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="32dp" />
+            android:layout_marginBottom="24dp" />
 
-        <!-- Logo Upload Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="20dp"
+            android:layout_marginBottom="16dp"
             android:background="@drawable/card_background"
-            android:padding="12dp">
+            android:padding="14dp">
 
             <ImageView
                 android:id="@+id/ivShopLogo"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
                 android:src="@drawable/invoix_logo"
                 android:scaleType="fitCenter"
-                android:background="?attr/colorSurface"
-                android:padding="4dp" />
+                android:background="@drawable/edit_text_background"
+                android:padding="8dp" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_marginStart="16dp">
+                android:layout_marginStart="14dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -76,122 +70,118 @@
                     android:text="Shop Logo"
                     android:textSize="15sp"
                     android:textStyle="bold"
-                    android:textColor="?android:attr/textColorPrimary" />
+                    android:textColor="@color/invoix_text_primary" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tap upload to select shop logo image"
-                    android:textSize="11sp"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:text="Tap upload to select logo"
+                    android:textSize="12sp"
+                    android:textColor="@color/invoix_text_muted"
                     android:layout_marginTop="2dp" />
             </LinearLayout>
 
             <Button
                 android:id="@+id/btnUploadLogo"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:text="Upload"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textStyle="bold"
                 android:textAllCaps="false"
-                android:textColor="?android:attr/textColorPrimary"
-                android:backgroundTint="?attr/colorSurface"
-                style="@style/Widget.Material3.Button.OutlinedButton" />
+                android:textColor="@color/invoix_on_secondary_container"
+                android:background="@drawable/button_tonal"
+                app:backgroundTint="@null" />
         </LinearLayout>
 
-        <!-- Legal Business Name -->
-        <EditText
-            android:id="@+id/etBusinessName"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Legal Business Name"
-            android:inputType="textCapWords|textAutoCorrect"
-            android:autofillHints="organizationName"
-            android:paddingHorizontal="16dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
             android:background="@drawable/card_background"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textColorHint="?android:attr/textColorSecondary"
-            android:layout_marginBottom="16dp"
-            android:textSize="16sp" />
+            android:padding="18dp"
+            android:layout_marginBottom="20dp">
 
-        <!-- Tax ID / GSTIN / VAT Number -->
-        <EditText
-            android:id="@+id/etTaxId"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Tax ID / GSTIN / EIN (Optional)"
-            android:inputType="textCapCharacters"
-            android:autofillHints="none"
-            android:paddingHorizontal="16dp"
-            android:background="@drawable/card_background"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textColorHint="?android:attr/textColorSecondary"
-            android:layout_marginBottom="16dp"
-            android:textSize="16sp" />
+            <EditText
+                android:id="@+id/etBusinessName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Legal Business Name"
+                android:inputType="textCapWords|textAutoCorrect"
+                android:autofillHints="organizationName"
+                android:paddingHorizontal="14dp"
+                android:background="@drawable/edit_text_background"
+                android:textColor="@color/invoix_text_primary"
+                android:textColorHint="@color/invoix_text_muted"
+                android:layout_marginBottom="12dp"
+                android:textSize="15sp" />
 
-        <!-- Business Phone Number -->
-        <EditText
-            android:id="@+id/etBusinessPhone"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Business Phone Number"
-            android:inputType="phone"
-            android:autofillHints="phoneNumber"
-            android:paddingHorizontal="16dp"
-            android:background="@drawable/card_background"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textColorHint="?android:attr/textColorSecondary"
-            android:layout_marginBottom="16dp"
-            android:textSize="16sp" />
+            <EditText
+                android:id="@+id/etTaxId"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Tax ID / GSTIN / EIN (Optional)"
+                android:inputType="textCapCharacters"
+                android:autofillHints="none"
+                android:paddingHorizontal="14dp"
+                android:background="@drawable/edit_text_background"
+                android:textColor="@color/invoix_text_primary"
+                android:textColorHint="@color/invoix_text_muted"
+                android:layout_marginBottom="12dp"
+                android:textSize="15sp" />
 
-        <!-- Business Address Line -->
-        <EditText
-            android:id="@+id/etBusinessAddress"
-            android:layout_width="match_parent"
-            android:layout_height="80dp"
-            android:hint="Complete Business Address"
-            android:inputType="textPostalAddress|textMultiLine"
-            android:autofillHints="postalAddress"
-            android:gravity="top|start"
-            android:padding="16dp"
-            android:background="@drawable/card_background"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textColorHint="?android:attr/textColorSecondary"
-            android:layout_marginBottom="24dp"
-            android:textSize="16sp" />
+            <EditText
+                android:id="@+id/etBusinessPhone"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Business Phone Number"
+                android:inputType="phone"
+                android:autofillHints="phoneNumber"
+                android:paddingHorizontal="14dp"
+                android:background="@drawable/edit_text_background"
+                android:textColor="@color/invoix_text_primary"
+                android:textColorHint="@color/invoix_text_muted"
+                android:layout_marginBottom="12dp"
+                android:textSize="15sp" />
 
-        <!-- Submit / Register Business Button -->
+            <EditText
+                android:id="@+id/etBusinessAddress"
+                android:layout_width="match_parent"
+                android:layout_height="84dp"
+                android:hint="Complete Business Address"
+                android:inputType="textPostalAddress|textMultiLine"
+                android:autofillHints="postalAddress"
+                android:gravity="top|start"
+                android:padding="14dp"
+                android:background="@drawable/edit_text_background"
+                android:textColor="@color/invoix_text_primary"
+                android:textColorHint="@color/invoix_text_muted"
+                android:textSize="15sp" />
+        </LinearLayout>
+
         <Button
             android:id="@+id/btnSaveProfile"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="48dp"
             android:text="Complete Setup"
             android:textAllCaps="false"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:textColor="@color/button_text_color"
+            android:textColor="@color/invoix_on_primary"
             android:background="@drawable/button_gradient"
             app:backgroundTint="@null"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="12dp" />
 
-        <!-- Bottom Spacer -->
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <!-- Skip Option if they want to setup later -->
         <TextView
             android:id="@+id/tvSkipSetup"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="I'll do this later"
-            android:textColor="?android:attr/textColorSecondary"
+            android:textColor="@color/invoix_text_secondary"
             android:textSize="14sp"
             android:clickable="true"
             android:focusable="true"
-            android:padding="8dp"
-            android:layout_marginBottom="8dp"/>
+            android:padding="8dp" />
 
     </LinearLayout>
 </ScrollView>

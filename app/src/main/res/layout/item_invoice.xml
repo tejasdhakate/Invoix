@@ -4,53 +4,27 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     android:background="@drawable/card_background"
-    android:padding="16dp"
-    android:layout_marginBottom="12dp"
-    android:gravity="center_vertical">
+    android:padding="14dp"
+    android:layout_marginBottom="12dp">
 
-    <!-- Left side details -->
+    <!-- Top row: Client + Amount -->
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvInvoiceNum"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="#INV-001"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
         <TextView
             android:id="@+id/tvClientName"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="Client Name"
-            android:textSize="13sp"
-            android:textColor="#A099C0"
-            android:layout_marginTop="2dp" />
-
-        <TextView
-            android:id="@+id/tvDueDate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Due: 2026-07-15"
-            android:textSize="11sp"
-            android:textColor="#A099C0"
-            android:layout_marginTop="4dp" />
-    </LinearLayout>
-
-    <!-- Right side metrics and actions -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="end">
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/invoix_text_primary" />
 
         <TextView
             android:id="@+id/tvTotalAmount"
@@ -59,9 +33,38 @@
             android:text="$0.00"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF" />
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/invoix_text_primary" />
+    </LinearLayout>
 
-        <!-- Status badge -->
+    <!-- Invoice Number -->
+    <TextView
+        android:id="@+id/tvInvoiceNum"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="#INV-001"
+        android:textSize="12sp"
+        android:fontFamily="monospace"
+        android:textColor="@color/invoix_text_muted"
+        android:layout_marginTop="2dp" />
+
+    <!-- Due Date + Status Badge -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="10dp">
+
+        <TextView
+            android:id="@+id/tvDueDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Due: 2026-07-15"
+            android:textSize="12sp"
+            android:textColor="@color/invoix_text_muted" />
+
         <TextView
             android:id="@+id/tvStatus"
             android:layout_width="wrap_content"
@@ -69,26 +72,28 @@
             android:text="Pending"
             android:textSize="11sp"
             android:textStyle="bold"
-            android:textColor="#FF3366"
-            android:layout_marginTop="4dp"
-            android:paddingHorizontal="8dp"
+            android:textColor="@color/invoix_pending_text"
+            android:paddingHorizontal="10dp"
             android:paddingVertical="4dp"
-            android:background="@drawable/edit_text_background" />
-
-        <!-- Toggle Payment Status Action Button -->
-        <TextView
-            android:id="@+id/tvToggleStatusAction"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Mark as Paid"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textColor="#00FF87"
-            android:layout_marginTop="6dp"
-            android:padding="4dp"
-            android:clickable="true"
-            android:focusable="true"
-            tools:ignore="SmallSp" />
+            android:background="@drawable/status_badge_pending" />
     </LinearLayout>
+
+    <!-- Action row -->
+    <TextView
+        android:id="@+id/tvToggleStatusAction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="Mark as Paid"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="@color/invoix_on_primary"
+        android:background="@drawable/badge_pill_primary"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:layout_marginTop="10dp"
+        android:clickable="true"
+        android:focusable="true"
+        tools:ignore="SmallSp" />
 
 </LinearLayout>

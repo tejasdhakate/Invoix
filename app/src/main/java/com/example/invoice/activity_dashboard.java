@@ -35,18 +35,9 @@ public class activity_dashboard extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_dashboard);
-
-        // Handle Edge-to-Edge window spacing layout bar offsets safely via root view ID "main"
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), false);
 
         // Initialize UI Elements
         tvBusinessProfileName = findViewById(R.id.tvBusinessProfileName);
@@ -403,15 +394,15 @@ public class activity_dashboard extends AppCompatActivity {
                         == android.content.res.Configuration.UI_MODE_NIGHT_YES;
 
                 if (status.startsWith("Paid")) {
-                    tvStatus.setTextColor(Color.parseColor(isNight ? "#00FF87" : "#007A5E")); // Neon Green (dark) vs Emerald Green (light)
-                    tvStatus.setBackgroundColor(Color.parseColor(isNight ? "#2000FF87" : "#15007A5E")); // Translucent opacity
+                    tvStatus.setTextColor(getResources().getColor(R.color.invoix_success_text, getTheme()));
+                    tvStatus.setBackgroundResource(R.drawable.status_badge_paid);
                     tvToggleStatusAction.setVisibility(View.GONE);
                 } else {
-                    tvStatus.setTextColor(Color.parseColor(isNight ? "#FF3366" : "#C62828")); // Neon Pink (dark) vs Crimson Red (light)
-                    tvStatus.setBackgroundColor(Color.parseColor(isNight ? "#20FF3366" : "#15C62828")); // Translucent opacity
+                    tvStatus.setTextColor(getResources().getColor(R.color.invoix_pending_text, getTheme()));
+                    tvStatus.setBackgroundResource(R.drawable.status_badge_pending);
                     tvToggleStatusAction.setVisibility(View.VISIBLE);
                     tvToggleStatusAction.setText("Mark as Paid");
-                    tvToggleStatusAction.setTextColor(Color.parseColor(isNight ? "#00FF87" : "#007A5E"));
+                    tvToggleStatusAction.setTextColor(getResources().getColor(R.color.invoix_on_primary, getTheme()));
                 }
 
                 // Click to View Invoice
@@ -504,8 +495,8 @@ public class activity_dashboard extends AppCompatActivity {
         tabFilterPending.setTextSize(12);
 
         // Reset colors
-        int inactiveColor = Color.parseColor(isNight ? "#A099C0" : "#757575");
-        int activeColor = Color.parseColor(isNight ? "#FFFFFF" : "#4F46E5"); // White in night, Indigo in light mode
+        int inactiveColor = getResources().getColor(R.color.invoix_text_secondary, getTheme());
+        int activeColor = getResources().getColor(R.color.invoix_on_primary, getTheme());
 
         tabFilterAll.setTextColor(inactiveColor);
         tabFilterAll.setTypeface(null, android.graphics.Typeface.NORMAL);
@@ -568,8 +559,8 @@ public class activity_dashboard extends AppCompatActivity {
         boolean isNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
 
-        int inactiveColor = Color.parseColor(isNight ? "#A099C0" : "#757575");
-        int activeColor = Color.parseColor(isNight ? "#FFFFFF" : "#4F46E5");
+        int inactiveColor = getResources().getColor(R.color.invoix_text_secondary, getTheme());
+        int activeColor = getResources().getColor(R.color.invoix_on_primary, getTheme());
 
         // Reset all
         tabFilterAll.setTextColor(inactiveColor);

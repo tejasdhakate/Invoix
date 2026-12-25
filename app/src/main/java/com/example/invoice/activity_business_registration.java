@@ -15,6 +15,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -30,22 +31,14 @@ public class activity_business_registration extends AppCompatActivity {
     private ImageView ivShopLogo;
     private Button btnUploadLogo;
     private String logoBase64String = "";
-    private ActivityResultLauncher<Intent> pickLogoLauncher;
+    private ActivityResultLauncher<PickVisualMediaRequest> pickLogoLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_business_registration);
-
-        @SuppressLint({"MissingInflatedId", "LocalSuppress"}) View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), true);
 
         // Get mode configuration
         boolean isEditMode = getIntent().getBooleanExtra("IS_EDIT_MODE", false);
@@ -61,45 +54,40 @@ public class activity_business_registration extends AppCompatActivity {
         final String[] currentName = {""};
         final String[] currentEmail = {""};
 
-        // Register visual media/gallery picker launcher
+        // Register modern Photo Picker launcher (no storage permissions needed on Android 10–16+)
         pickLogoLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                        android.net.Uri uri = result.getData().getData();
-                        if (uri != null) {
-                            try {
-                                Bitmap bitmap = android.provider.MediaStore.Images.Media.getBitmap(this.getContentResolver(), uri);
-                                if (ivShopLogo != null) {
-                                    ivShopLogo.setImageBitmap(bitmap);
-                                }
-                                
-                                ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                                bitmap.compress(Bitmap.CompressFormat.PNG, 80, baos);
-                                byte[] bytes = baos.toByteArray();
-                                logoBase64String = Base64.encodeToString(bytes, Base64.DEFAULT);
-                            } catch (Exception e) {
+                new ActivityResultContracts.PickVisualMedia(),
+                uri -> {
+                    if (uri != null) {
+                        try {
+                            Bitmap bitmap = CompatHelper.decodeSampledBitmap(this, uri, 512);
+                            if (bitmap == null) {
                                 Toast.makeText(this, "Failed to load logo image.", Toast.LENGTH_SHORT).show();
+                                return;
                             }
+                            if (ivShopLogo != null) {
+                                ivShopLogo.setImageBitmap(bitmap);
+                            }
+                            byte[] bytes = CompatHelper.compressLogoBytes(bitmap);
+                            logoBase64String = Base64.encodeToString(bytes, Base64.NO_WRAP);
+                        } catch (Exception e) {
+                            Toast.makeText(this, "Failed to load logo image.", Toast.LENGTH_SHORT).show();
                         }
                     }
                 }
         );
 
         // Click handlers for logo picker
+        View.OnClickListener openPicker = v -> pickLogoLauncher.launch(
+                new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                        .build()
+        );
         if (btnUploadLogo != null) {
-            btnUploadLogo.setOnClickListener(v -> {
-                Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-                intent.setType("image/*");
-                pickLogoLauncher.launch(intent);
-            });
+            btnUploadLogo.setOnClickListener(openPicker);
         }
         if (ivShopLogo != null) {
-            ivShopLogo.setOnClickListener(v -> {
-                Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-                intent.setType("image/*");
-                pickLogoLauncher.launch(intent);
-            });
+            ivShopLogo.setOnClickListener(openPicker);
         }
 
         if (isEditMode) {
@@ -221,6 +209,12 @@ public class activity_business_registration extends AppCompatActivity {
                     });
                 } else {
                     // Sign up flow with email/password
+                    if (email == null || email.isEmpty() || password == null || password.isEmpty()) {
+                        btnSaveProfile.setEnabled(true);
+                        btnSaveProfile.setText("Complete Setup");
+                        Toast.makeText(activity_business_registration.this, "Missing signup credentials. Please sign up again.", Toast.LENGTH_LONG).show();
+                        return;
+                    }
                     FirebaseHelper.getInstance().signup(email, password, authTask -> {
                         if (authTask.isSuccessful()) {
                             // 2. Save Business Profile in Firestore
@@ -249,13 +243,39 @@ public class activity_business_registration extends AppCompatActivity {
             });
         }
 
-        // Link tvSkipSetup click handler
+        // Link tvSkipSetup click handler — create auth account first if coming from email signup!
         TextView tvSkipSetup = findViewById(R.id.tvSkipSetup);
         if (tvSkipSetup != null) {
+            if (isEditMode) {
+                tvSkipSetup.setVisibility(View.GONE);
+            }
             tvSkipSetup.setOnClickListener(v -> {
-                Intent intent = new Intent(activity_business_registration.this, activity_dashboard.class);
-                startActivity(intent);
-                finish();
+                if (!isEditMode && !isGoogleSignup && email != null && !email.isEmpty() && password != null && !password.isEmpty()) {
+                    tvSkipSetup.setEnabled(false);
+                    tvSkipSetup.setText("Creating account...");
+                    FirebaseHelper.getInstance().signup(email, password, authTask -> {
+                        if (authTask.isSuccessful()) {
+                            String safeName = name != null ? name : "";
+                            LocalDatabaseHelper.saveLocalProfile(activity_business_registration.this, safeName, email, safeName, "", "", "", "");
+                            FirebaseHelper.getInstance().saveUserProfile(safeName, email, safeName, "", "", "", "", profileTask -> {
+                                Intent intent = new Intent(activity_business_registration.this, activity_dashboard.class);
+                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                startActivity(intent);
+                                finish();
+                            });
+                        } else {
+                            tvSkipSetup.setEnabled(true);
+                            tvSkipSetup.setText("I'll do this later");
+                            String errMsg = authTask.getException() != null ? authTask.getException().getMessage() : "Registration failed.";
+                            Toast.makeText(activity_business_registration.this, "Registration Error: " + errMsg, Toast.LENGTH_LONG).show();
+                        }
+                    });
+                } else {
+                    Intent intent = new Intent(activity_business_registration.this, activity_dashboard.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                }
             });
         }
     }

@@ -43,18 +43,9 @@ public class activity_create_invoice extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_create_invoice);
-
-        // Handle Edge-to-Edge safe layout bar offsets via root view ID "main"
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), true);
 
         etInvoiceNumber = findViewById(R.id.etInvoiceNumber);
         etClientName = findViewById(R.id.etClientName);

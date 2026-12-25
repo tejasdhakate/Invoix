@@ -1,8 +1,22 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.Invoice" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/invoix_primary</item>
+        <item name="colorOnPrimary">@color/invoix_on_primary</item>
+        <item name="colorPrimaryContainer">@color/invoix_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/invoix_on_primary_container</item>
+        <item name="colorSecondary">@color/invoix_secondary</item>
+        <item name="colorOnSecondary">@color/invoix_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/invoix_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/invoix_on_secondary_container</item>
+        <item name="colorSurface">@color/invoix_surface_card</item>
+        <item name="colorOnSurface">@color/invoix_text_primary</item>
+        <item name="colorOutline">@color/invoix_outline_subtle</item>
+        <item name="android:colorBackground">@color/invoix_bg</item>
+        <item name="android:windowBackground">@color/invoix_bg</item>
+        <item name="android:textColorPrimary">@color/invoix_text_primary</item>
+        <item name="android:textColorSecondary">@color/invoix_text_secondary</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="android:fontFamily">@font/inter</item>
         <item name="fontFamily">@font/inter</item>
     </style>

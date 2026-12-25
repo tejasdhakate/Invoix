@@ -2,6 +2,7 @@ package com.example.invoice;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -19,17 +20,9 @@ public class activity_login extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_login);
-
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), true);
 
         EditText etEmail = findViewById(R.id.etEmail);
         EditText etPassword = findViewById(R.id.etPassword);
@@ -43,8 +36,8 @@ public class activity_login extends AppCompatActivity {
                 String email = etEmail != null ? etEmail.getText().toString().trim() : "";
                 String password = etPassword != null ? etPassword.getText().toString().trim() : "";
 
-                if (email.isEmpty()) {
-                    Toast.makeText(activity_login.this, "Please enter your email", Toast.LENGTH_SHORT).show();
+                if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    Toast.makeText(activity_login.this, "Please enter a valid email address", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (password.isEmpty()) {
@@ -56,13 +49,31 @@ public class activity_login extends AppCompatActivity {
                 btnLogin.setText("Logging in...");
 
                 FirebaseHelper.getInstance().login(email, password, task -> {
-                    btnLogin.setEnabled(true);
-                    btnLogin.setText("Login");
                     if (task.isSuccessful()) {
-                        Intent intent = new Intent(activity_login.this, activity_dashboard.class);
-                        startActivity(intent);
-                        finish();
+                        FirebaseHelper.getInstance().getUserProfile(profileTask -> {
+                            btnLogin.setEnabled(true);
+                            btnLogin.setText("Login");
+                            if (profileTask.isSuccessful() && profileTask.getResult() != null && profileTask.getResult().exists()) {
+                                com.google.firebase.firestore.DocumentSnapshot doc = profileTask.getResult();
+                                LocalDatabaseHelper.saveLocalProfile(
+                                        activity_login.this,
+                                        doc.getString("name"),
+                                        doc.getString("email"),
+                                        doc.getString("businessName"),
+                                        doc.getString("taxId"),
+                                        doc.getString("businessPhone"),
+                                        doc.getString("businessAddress"),
+                                        doc.getString("logoBase64")
+                                );
+                            }
+                            Intent intent = new Intent(activity_login.this, activity_dashboard.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+                        });
                     } else {
+                        btnLogin.setEnabled(true);
+                        btnLogin.setText("Login");
                         String errorMsg = task.getException() != null ? task.getException().getMessage() : "Login failed.";
                         Toast.makeText(activity_login.this, "Error: " + errorMsg, Toast.LENGTH_LONG).show();
                     }

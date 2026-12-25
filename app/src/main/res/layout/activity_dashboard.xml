@@ -9,7 +9,6 @@
     android:background="@drawable/screen_background"
     tools:context=".activity_dashboard">
 
-    <!-- Scrollable main body content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -21,18 +20,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
 
-            <!-- Welcome Header Block -->
+            <!-- Header -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="20dp">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
                     android:orientation="vertical">
 
                     <TextView
@@ -40,8 +43,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Welcome Back,"
-                        android:textSize="14sp"
-                        android:textColor="?android:attr/textColorSecondary" />
+                        android:textSize="13sp"
+                        android:textColor="@color/invoix_text_secondary" />
 
                     <TextView
                         android:id="@+id/tvBusinessProfileName"
@@ -50,125 +53,152 @@
                         android:text="Your Business Name"
                         android:textSize="22sp"
                         android:textStyle="bold"
-                        android:textColor="?android:attr/textColorPrimary"
+                        android:letterSpacing="-0.02"
+                        android:textColor="@color/invoix_text_primary"
                         android:layout_marginTop="2dp" />
                 </LinearLayout>
 
-                <!-- User avatar profile circle placeholder -->
-                <TextView
+                <!-- Circular Meadow Avatar Button -->
+                <FrameLayout
                     android:id="@+id/tvProfileAvatar"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
                     android:layout_alignParentEnd="true"
-                    android:layout_centerInParent="true"
-                    android:background="@drawable/card_background"
-                    android:gravity="center"
-                    android:text="👤"
-                    android:textSize="18sp" />
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/badge_circle_meadow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Profile"
+                        android:src="@drawable/ic_person" />
+                </FrameLayout>
             </RelativeLayout>
 
-            <!-- Metrics Header -->
+            <!-- Overview Title -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Overview"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="?android:attr/textColorPrimary"
-                android:layout_marginBottom="12dp" />
+                android:textColor="@color/invoix_text_primary"
+                android:layout_marginBottom="10dp" />
 
-            <!-- Bento Metrics Grid (Side-by-side cards) -->
+            <!-- Metric Cards -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="20dp">
 
-                <!-- Card: Total Paid Amount -->
+                <!-- Total Paid -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
                     android:background="@drawable/card_background"
-                    android:padding="16dp"
+                    android:padding="14dp"
                     android:layout_marginEnd="6dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Total Paid"
-                        android:textSize="11sp"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textStyle="bold"/>
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Total Paid"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/invoix_text_secondary" />
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="Paid"
+                            android:src="@drawable/ic_check_circle" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvTotalPaidValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="$0.00"
-                        android:textSize="18sp"
+                        android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#00FF87"
-                        android:layout_marginTop="6dp" />
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="@color/invoix_text_primary"
+                        android:layout_marginTop="8dp" />
                 </LinearLayout>
 
-                <!-- Card: Total Pending/Overdue Amount -->
+                <!-- Pending Dues -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
                     android:background="@drawable/card_background"
-                    android:padding="16dp"
+                    android:padding="14dp"
                     android:layout_marginStart="6dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Pending Dues"
-                        android:textSize="11sp"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textStyle="bold"/>
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Pending Dues"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/invoix_text_secondary" />
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="Pending"
+                            android:src="@drawable/ic_schedule" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvPendingDuesValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="$0.00"
-                        android:textSize="18sp"
+                        android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#FF3366"
-                        android:layout_marginTop="6dp" />
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="@color/invoix_text_primary"
+                        android:layout_marginTop="8dp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Horizontal Filter Tabs Block -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Invoice Filters"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="?android:attr/textColorPrimary"
-                android:layout_marginBottom="12dp" />
-
+            <!-- Segmented Filter Tabs -->
             <FrameLayout
                 android:id="@+id/flSegmentedControlContainer"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="44dp"
                 android:background="@drawable/segmented_control_track"
-                android:padding="2dp"
-                android:layout_marginBottom="24dp">
+                android:padding="4dp"
+                android:layout_marginBottom="20dp">
 
-                <!-- The gliding liquid glass capsule thumb! -->
                 <View
                     android:id="@+id/viewSegmentedThumb"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:background="@drawable/transparent_liquid_glass" />
 
-                <!-- Text overlays -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -181,8 +211,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="All Invoices"
-                        android:textColor="#FFFFFF"
-                        android:textSize="13sp"
+                        android:textColor="@color/invoix_on_primary"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:clickable="false"
                         android:focusable="false" />
@@ -194,8 +224,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="Paid Only"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="13sp"
+                        android:textColor="@color/invoix_text_secondary"
+                        android:textSize="12sp"
                         android:clickable="false"
                         android:focusable="false" />
 
@@ -206,8 +236,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="Pending Only"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="13sp"
+                        android:textColor="@color/invoix_text_secondary"
+                        android:textSize="12sp"
                         android:clickable="false"
                         android:focusable="false" />
                 </LinearLayout>
@@ -225,23 +255,26 @@
                     android:text="Recent Invoices"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:layout_alignParentStart="true" />
+                    android:textColor="@color/invoix_text_primary"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true" />
 
                 <TextView
                     android:id="@+id/tvViewAllInvoices"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="View All"
-                    android:textSize="14sp"
-                    android:textColor="#FF007F"
+                    android:textSize="13sp"
+                    android:textColor="@color/invoix_primary"
                     android:textStyle="bold"
                     android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:padding="4dp"
                     android:clickable="true"
-                    android:focusable="true"/>
+                    android:focusable="true" />
             </RelativeLayout>
 
-            <!-- Empty State Container -->
+            <!-- Empty State -->
             <LinearLayout
                 android:id="@+id/llEmptyState"
                 android:layout_width="match_parent"
@@ -249,24 +282,24 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:background="@drawable/card_background"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="No Invoices Created Yet"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
-                    android:textColor="?android:attr/textColorPrimary"/>
+                    android:textColor="@color/invoix_text_primary" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tap the + icon below to bill your first client."
-                    android:textSize="12sp"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="13sp"
+                    android:textColor="@color/invoix_text_muted"
                     android:layout_marginTop="4dp"
-                    android:gravity="center"/>
+                    android:gravity="center" />
             </LinearLayout>
 
             <!-- Invoices List Container -->
@@ -277,7 +310,6 @@
                 android:orientation="vertical"
                 android:visibility="gone" />
 
-            <!-- Hidden old button just for backward compatibility if needed, set to GONE -->
             <Button
                 android:id="@+id/btnCreateNewInvoice"
                 android:layout_width="0dp"
@@ -287,20 +319,27 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- Bottom Navigation Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_above="@+id/bottomNavBar"
+        android:background="@color/invoix_divider" />
+
     <!-- Sticky Bottom Navigation Bar -->
     <LinearLayout
         android:id="@+id/bottomNavBar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="68dp"
         android:layout_alignParentBottom="true"
-        android:background="?attr/colorSurface"
+        android:background="@color/invoix_surface_nav"
         android:orientation="horizontal"
-        android:elevation="10dp"
+        android:elevation="6dp"
         android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
+        android:paddingHorizontal="12dp"
         tools:ignore="UnusedAttribute">
 
-        <!-- Tab 1: Home -->
+        <!-- Home -->
         <LinearLayout
             android:id="@+id/llBottomHome"
             android:layout_width="0dp"
@@ -311,43 +350,58 @@
             android:clickable="true"
             android:focusable="true">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="🏠"
-                android:textSize="18sp" />
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Home"
+                android:src="@drawable/ic_home" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Home"
-                android:textSize="9sp"
-                android:textColor="#FF007F"
+                android:textSize="11sp"
+                android:textColor="@color/invoix_primary"
                 android:textStyle="bold"
-                android:layout_marginTop="2dp" />
+                android:layout_marginTop="3dp" />
         </LinearLayout>
 
-        <!-- Tab 2: Create (Middle Floating Button) -->
-        <FrameLayout
+        <!-- Create (+) -->
+        <LinearLayout
             android:id="@+id/llBottomCreate"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
             android:clickable="true"
             android:focusable="true">
 
-            <TextView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_gravity="center"
-                android:background="@drawable/button_gradient"
-                android:gravity="center"
-                android:text="➕"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp" />
-        </FrameLayout>
+            <FrameLayout
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/fab_create_circle"
+                android:elevation="3dp">
 
-        <!-- Tab 3: Settings -->
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Create Invoice"
+                    android:src="@drawable/ic_add" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Create"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/invoix_text_primary"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Settings -->
         <LinearLayout
             android:id="@+id/llBottomSettings"
             android:layout_width="0dp"
@@ -358,19 +412,19 @@
             android:clickable="true"
             android:focusable="true">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⚙️"
-                android:textSize="18sp" />
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Settings"
+                android:src="@drawable/ic_settings" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Settings"
-                android:textSize="9sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginTop="2dp" />
+                android:textSize="11sp"
+                android:textColor="@color/invoix_text_secondary"
+                android:layout_marginTop="3dp" />
         </LinearLayout>
     </LinearLayout>
 

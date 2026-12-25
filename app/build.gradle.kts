@@ -15,10 +15,22 @@ android {
         applicationId = "com.example.invoice"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Include all common smartphone & emulator CPU architectures (32-bit, 64-bit, x86)
+        ndk {
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Required for 16 KB page-size alignment on Android 15/16+ devices
+            useLegacyPackaging = false
+        }
     }
 
     buildTypes {

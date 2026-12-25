@@ -24,20 +24,12 @@ public class activity_template_selector extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_template_selector);
-
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), false);
 
         // Retrieve Invoice from Intent
-        invoice = (Invoice) getIntent().getSerializableExtra("INVOICE");
+        invoice = CompatHelper.getSerializableExtra(getIntent(), "INVOICE", Invoice.class);
         if (invoice == null) {
             Toast.makeText(this, "Failed to load invoice data.", Toast.LENGTH_SHORT).show();
             finish();
@@ -118,18 +110,17 @@ public class activity_template_selector extends AppCompatActivity {
         selectedTemplate = name;
 
         // Reset backgrounds
-        if (llTemplateClassic != null) llTemplateClassic.setBackgroundColor(Color.TRANSPARENT);
-        if (llTemplateMinimal != null) llTemplateMinimal.setBackgroundColor(Color.TRANSPARENT);
-        if (llTemplateCompact != null) llTemplateCompact.setBackgroundColor(Color.TRANSPARENT);
+        if (llTemplateClassic != null) llTemplateClassic.setBackgroundResource(R.drawable.card_background);
+        if (llTemplateMinimal != null) llTemplateMinimal.setBackgroundResource(R.drawable.card_background);
+        if (llTemplateCompact != null) llTemplateCompact.setBackgroundResource(R.drawable.card_background);
 
         // Highlight selected template
-        int highlightColor = Color.parseColor("#E3F2FD"); // Light blue accent background
         if (name.equals("classic") && llTemplateClassic != null) {
-            llTemplateClassic.setBackgroundColor(highlightColor);
+            llTemplateClassic.setBackgroundResource(R.drawable.card_selected_background);
         } else if (name.equals("minimal") && llTemplateMinimal != null) {
-            llTemplateMinimal.setBackgroundColor(highlightColor);
+            llTemplateMinimal.setBackgroundResource(R.drawable.card_selected_background);
         } else if (name.equals("compact") && llTemplateCompact != null) {
-            llTemplateCompact.setBackgroundColor(highlightColor);
+            llTemplateCompact.setBackgroundResource(R.drawable.card_selected_background);
         }
     }
 }

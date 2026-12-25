@@ -3,9 +3,11 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://tools.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
+    android:scrollbars="none"
     android:background="@drawable/screen_background"
     tools:context=".activity_settings">
 
@@ -13,29 +15,30 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="16dp">
 
-        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Settings"
-            android:textSize="24sp"
+            android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="?android:attr/textColorPrimary"
+            android:letterSpacing="-0.02"
+            android:textColor="@color/invoix_text_primary"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="20dp" />
 
-        <!-- SECTION 1: Regional & Localization -->
+        <!-- Localization -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Localization"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="#1976D2"
+            android:textColor="@color/invoix_primary"
             android:textAllCaps="true"
-            android:layout_marginBottom="12dp"/>
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="8dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -43,7 +46,7 @@
             android:orientation="vertical"
             android:background="@drawable/card_background"
             android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -51,45 +54,48 @@
                 android:text="Primary Billing Currency"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="?android:attr/textColorPrimary" />
+                android:textColor="@color/invoix_text_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Set the symbol used on generated invoice forms."
                 android:textSize="12sp"
-                android:textColor="?android:attr/textColorSecondary"
+                android:textColor="@color/invoix_text_muted"
                 android:layout_marginTop="2dp"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
 
-            <!-- Currency Selection Exposed Dropdown -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilCurrency"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="12dp">
+                app:boxStrokeColor="@color/invoix_primary"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp">
 
                 <AutoCompleteTextView
                     android:id="@+id/actvCurrency"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none"
-                    android:textColor="?android:attr/textColorPrimary" />
+                    android:textColor="@color/invoix_text_primary" />
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
-        <!-- SECTION 2: Display Themes -->
+        <!-- Appearance -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Appearance"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="#1976D2"
+            android:textColor="@color/invoix_primary"
             android:textAllCaps="true"
-            android:layout_marginBottom="12dp"/>
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="8dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -97,7 +103,7 @@
             android:orientation="vertical"
             android:background="@drawable/card_background"
             android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -105,10 +111,9 @@
                 android:text="App Theme"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="?android:attr/textColorPrimary"
-                android:layout_marginBottom="12dp" />
+                android:textColor="@color/invoix_text_primary"
+                android:layout_marginBottom="8dp" />
 
-            <!-- Theme Options Radio Group -->
             <RadioGroup
                 android:id="@+id/rgTheme"
                 android:layout_width="match_parent"
@@ -118,40 +123,44 @@
                 <RadioButton
                     android:id="@+id/rbThemeSystem"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
+                    android:layout_height="44dp"
                     android:text="System Default"
                     android:textSize="14sp"
-                    android:textColor="?android:attr/textColorPrimary"
+                    android:buttonTint="@color/invoix_primary"
+                    android:textColor="@color/invoix_text_primary"
                     android:checked="true" />
 
                 <RadioButton
                     android:id="@+id/rbThemeLight"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
+                    android:layout_height="44dp"
                     android:text="Light Mode"
                     android:textSize="14sp"
-                    android:textColor="?android:attr/textColorPrimary" />
+                    android:buttonTint="@color/invoix_primary"
+                    android:textColor="@color/invoix_text_primary" />
 
                 <RadioButton
                     android:id="@+id/rbThemeDark"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
+                    android:layout_height="44dp"
                     android:text="Dark Mode"
                     android:textSize="14sp"
-                    android:textColor="?android:attr/textColorPrimary" />
+                    android:buttonTint="@color/invoix_primary"
+                    android:textColor="@color/invoix_text_primary" />
             </RadioGroup>
         </LinearLayout>
 
-        <!-- SECTION 3: General Actions -->
+        <!-- Account & Security -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Account &amp; Security"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="#1976D2"
+            android:textColor="@color/invoix_primary"
             android:textAllCaps="true"
-            android:layout_marginBottom="12dp"/>
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="8dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -161,17 +170,23 @@
             android:padding="4dp"
             android:layout_marginBottom="24dp">
 
-            <!-- Edit Profile Action Row -->
             <LinearLayout
                 android:id="@+id/llEditProfile"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="52dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="14dp"
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="Business Profile"
+                    android:src="@drawable/ic_store"
+                    android:layout_marginEnd="12dp" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -179,33 +194,38 @@
                     android:layout_weight="1"
                     android:text="Edit Business Profile"
                     android:textSize="15sp"
-                    android:textColor="?android:attr/textColorPrimary"/>
+                    android:textColor="@color/invoix_text_primary" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textSize="22sp"
-                    android:textColor="?android:attr/textColorSecondary"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="Open"
+                    android:src="@drawable/ic_chevron_right" />
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="?attr/colorOutline"
-                android:layout_marginHorizontal="12dp"/>
+                android:background="@color/invoix_divider"
+                android:layout_marginHorizontal="14dp" />
 
-            <!-- Logout Action Row -->
             <LinearLayout
                 android:id="@+id/llLogout"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="52dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="14dp"
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="Sign Out"
+                    android:src="@drawable/ic_logout"
+                    android:layout_marginEnd="12dp" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -213,24 +233,23 @@
                     android:layout_weight="1"
                     android:text="Sign Out"
                     android:textSize="15sp"
-                    android:textColor="#C62828"
-                    android:textStyle="bold"/>
+                    android:textColor="@color/invoix_error_text"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Save Button -->
         <Button
             android:id="@+id/btnSaveSettings"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="48dp"
             android:text="Save Changes"
             android:textAllCaps="false"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:textColor="@color/button_text_color"
+            android:textColor="@color/invoix_on_primary"
             android:background="@drawable/button_gradient"
             app:backgroundTint="@null"
-            android:layout_marginTop="8dp" />
+            android:layout_marginBottom="16dp" />
 
     </LinearLayout>
 </ScrollView>

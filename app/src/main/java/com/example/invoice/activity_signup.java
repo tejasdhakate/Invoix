@@ -35,18 +35,9 @@ public class activity_signup extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_signup);
-
-        // Handle Edge-to-Edge window spacing layout bar offsets safely via root view ID "main"
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), true);
 
         // Initialize UI Elements locally
         EditText etSignUpName = findViewById(R.id.etSignUpName);
@@ -68,16 +59,23 @@ public class activity_signup extends AppCompatActivity {
         googleSignInLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    if (result.getData() != null) {
                         Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(result.getData());
                         try {
                             GoogleSignInAccount account = task.getResult(ApiException.class);
-                            if (account != null) {
+                            if (account != null && account.getIdToken() != null) {
                                 firebaseAuthWithGoogle(account.getIdToken(), account.getDisplayName(), account.getEmail());
+                            } else {
+                                Toast.makeText(this, "Google Sign-In did not return an ID token.", Toast.LENGTH_LONG).show();
                             }
                         } catch (ApiException e) {
-                            Toast.makeText(this, "Google Sign-In failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                            String msg = e.getStatusCode() == 10
+                                    ? "Google Sign-In setup error (code 10): add app SHA-1 to Firebase Console."
+                                    : "Google Sign-In failed (" + e.getStatusCode() + "): " + e.getMessage();
+                            Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
                         }
+                    } else if (result.getResultCode() != RESULT_CANCELED) {
+                        Toast.makeText(this, "Google Sign-In was interrupted. Please try again.", Toast.LENGTH_SHORT).show();
                     }
                 }
         );

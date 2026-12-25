@@ -17,6 +17,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -36,22 +37,14 @@ public class activity_profile extends AppCompatActivity {
     private TextView btnBack;
 
     private String logoBase64String = "";
-    private ActivityResultLauncher<Intent> pickLogoLauncher;
+    private ActivityResultLauncher<PickVisualMediaRequest> pickLogoLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        CompatHelper.enableEdgeToEdge(this);
         setContentView(R.layout.activity_profile);
-
-        View rootLayout = findViewById(R.id.main);
-        if (rootLayout != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootLayout, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
-        }
+        CompatHelper.applySafeInsets(findViewById(R.id.main), true);
 
         // Initialize UI Elements
         btnBack = findViewById(R.id.btnBack);
@@ -67,45 +60,40 @@ public class activity_profile extends AppCompatActivity {
         etBusinessAddress = findViewById(R.id.etBusinessAddress);
         btnSaveProfile = findViewById(R.id.btnSaveProfile);
 
-        // Setup gallery image selection launcher
+        // Setup modern Photo Picker launcher (no storage permissions needed on Android 10–16+)
         pickLogoLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                        android.net.Uri uri = result.getData().getData();
-                        if (uri != null) {
-                            try {
-                                Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), uri);
-                                if (ivShopLogo != null) {
-                                    ivShopLogo.setImageBitmap(bitmap);
-                                }
-                                
-                                ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                                bitmap.compress(Bitmap.CompressFormat.PNG, 80, baos);
-                                byte[] bytes = baos.toByteArray();
-                                logoBase64String = Base64.encodeToString(bytes, Base64.DEFAULT);
-                            } catch (Exception e) {
+                new ActivityResultContracts.PickVisualMedia(),
+                uri -> {
+                    if (uri != null) {
+                        try {
+                            Bitmap bitmap = CompatHelper.decodeSampledBitmap(this, uri, 512);
+                            if (bitmap == null) {
                                 Toast.makeText(this, "Failed to load logo image.", Toast.LENGTH_SHORT).show();
+                                return;
                             }
+                            if (ivShopLogo != null) {
+                                ivShopLogo.setImageBitmap(bitmap);
+                            }
+                            byte[] bytes = CompatHelper.compressLogoBytes(bitmap);
+                            logoBase64String = Base64.encodeToString(bytes, Base64.NO_WRAP);
+                        } catch (Exception e) {
+                            Toast.makeText(this, "Failed to load logo image.", Toast.LENGTH_SHORT).show();
                         }
                     }
                 }
         );
 
         // Click handlers for logo picker
+        View.OnClickListener openPicker = v -> pickLogoLauncher.launch(
+                new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                        .build()
+        );
         if (btnUploadLogo != null) {
-            btnUploadLogo.setOnClickListener(v -> {
-                Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-                intent.setType("image/*");
-                pickLogoLauncher.launch(intent);
-            });
+            btnUploadLogo.setOnClickListener(openPicker);
         }
         if (ivShopLogo != null) {
-            ivShopLogo.setOnClickListener(v -> {
-                Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-                intent.setType("image/*");
-                pickLogoLauncher.launch(intent);
-            });
+            ivShopLogo.setOnClickListener(openPicker);
         }
 
         // Back button navigation
