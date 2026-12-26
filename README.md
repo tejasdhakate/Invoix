@@ -23,9 +23,23 @@ Interactive canvas: [Invoix Mobile App Redesign on Stitch](https://stitch.google
 
 ---
 
+## 🧾 3 Distinct PDF Billing Templates
+
+Each template now generates a completely distinct HTML/PDF layout (also previewed live inside the app before printing/PDF export):
+
+![3 Distinct Invoice Layouts Comparison](Screenshots/templates/templates_comparison_3up.png)
+
+| Classic Executive | Modern Minimal | Compact Receipt |
+| :---: | :---: | :---: |
+| ![Classic Executive](Screenshots/templates/template_01_classic_executive.png) | ![Modern Minimal](Screenshots/templates/template_02_modern_minimal.png) | ![Compact Receipt](Screenshots/templates/template_03_compact_receipt.png) |
+
+---
+
 # ✨ Features
 
 - 📄 Create professional invoices
+- 📦 **Products & Stock Management** — pre-add items, track stock (shows `0` / Out of Stock), quick `−` / `+` restocking, search & filters, and pick directly while creating invoices
+- 🧾 **3 Distinct PDF Billing Templates** — *Classic Executive*, *Modern Minimal*, and *Compact Receipt* (live preview + PDF export)
 - 👥 Manage clients
 - 💰 Track paid & pending invoices
 - 📊 Dashboard with business analytics

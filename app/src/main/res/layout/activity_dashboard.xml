@@ -366,6 +366,32 @@
                 android:layout_marginTop="3dp" />
         </LinearLayout>
 
+        <!-- Products / Stock -->
+        <LinearLayout
+            android:id="@+id/llBottomProducts"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Products"
+                android:src="@drawable/ic_inventory" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Products"
+                android:textSize="11sp"
+                android:textColor="@color/invoix_text_secondary"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
         <!-- Create (+) -->
         <LinearLayout
             android:id="@+id/llBottomCreate"

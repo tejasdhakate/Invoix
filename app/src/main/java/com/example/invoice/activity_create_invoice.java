@@ -209,6 +209,92 @@ public class activity_create_invoice extends AppCompatActivity {
     }
 
     private void showAddItemDialog() {
+        java.util.List<Product> savedProducts = LocalDatabaseHelper.getLocalProducts(this);
+        if (savedProducts.isEmpty()) {
+            showManualAddItemDialog();
+            return;
+        }
+
+        String[] choices = {"Pick from Saved Products (" + savedProducts.size() + ")", "Add Custom Item Manually"};
+        new AlertDialog.Builder(this)
+                .setTitle("Add Invoice Item")
+                .setItems(choices, (dialog, which) -> {
+                    if (which == 0) {
+                        showSavedProductsPicker(savedProducts);
+                    } else {
+                        showManualAddItemDialog();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void showSavedProductsPicker(java.util.List<Product> products) {
+        String currencySymbol = LocalDatabaseHelper.getCurrencySymbol(this);
+        String[] labels = new String[products.size()];
+        for (int i = 0; i < products.size(); i++) {
+            Product p = products.get(i);
+            String stockText = p.getStock() > 0 ? "Stock: " + p.getStock() : "Out of Stock (0)";
+            labels[i] = p.getName() + " — " + String.format(Locale.getDefault(), "%s%.2f", currencySymbol, p.getPrice()) + "  [" + stockText + "]";
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("Select Product")
+                .setItems(labels, (dialog, which) -> {
+                    Product selected = products.get(which);
+                    showQuantityDialogForProduct(selected);
+                })
+                .setNeutralButton("Add Manually", (d, w) -> showManualAddItemDialog())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void showQuantityDialogForProduct(Product product) {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(52, 32, 52, 12);
+
+        TextView tvInfo = new TextView(this);
+        String currencySymbol = LocalDatabaseHelper.getCurrencySymbol(this);
+        String stockText = product.getStock() > 0 ? "Available Stock: " + product.getStock() : "Out of Stock (0)";
+        tvInfo.setText(String.format(Locale.getDefault(), "Price: %s%.2f  ·  %s", currencySymbol, product.getPrice(), stockText));
+        tvInfo.setPadding(0, 0, 0, 16);
+        layout.addView(tvInfo);
+
+        EditText etQty = new EditText(this);
+        etQty.setHint("Quantity (default 1)");
+        etQty.setInputType(InputType.TYPE_CLASS_NUMBER);
+        etQty.setText("1");
+        layout.addView(etQty);
+
+        new AlertDialog.Builder(this)
+                .setTitle(product.getName())
+                .setView(layout)
+                .setPositiveButton("Add to Invoice", (dialog, which) -> {
+                    int qty = 1;
+                    try {
+                        String qStr = etQty.getText().toString().trim();
+                        qty = qStr.isEmpty() ? 1 : Math.max(1, Integer.parseInt(qStr));
+                    } catch (NumberFormatException ignored) {
+                        qty = 1;
+                    }
+                    String itemLabel = qty > 1 ? product.getName() + " (x" + qty + ")" : product.getName();
+                    double lineTotal = product.getPrice() * qty;
+                    InvoiceItem item = new InvoiceItem(itemLabel, lineTotal);
+                    invoiceItems.add(item);
+                    addDynamicItemView(item);
+                    calculateInvoiceTotal();
+
+                    if (product.getStock() == 0) {
+                        Toast.makeText(this, "Added (Note: Stock is 0)", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void showManualAddItemDialog() {
+        String currencySymbol = LocalDatabaseHelper.getCurrencySymbol(this);
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(50, 40, 50, 10);
@@ -218,12 +304,16 @@ public class activity_create_invoice extends AppCompatActivity {
         layout.addView(etName);
 
         final EditText etPrice = new EditText(this);
-        etPrice.setHint("Price ($)");
+        etPrice.setHint("Price (" + currencySymbol + ")");
         etPrice.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         layout.addView(etPrice);
 
+        final android.widget.CheckBox cbSaveToProducts = new android.widget.CheckBox(this);
+        cbSaveToProducts.setText("Also save to Products list");
+        layout.addView(cbSaveToProducts);
+
         new AlertDialog.Builder(this)
-                .setTitle("Add Invoice Item")
+                .setTitle("Add Custom Item")
                 .setView(layout)
                 .setPositiveButton("Add", (dialog, which) -> {
                     String itemName = etName.getText().toString().trim();
@@ -246,6 +336,18 @@ public class activity_create_invoice extends AppCompatActivity {
                     invoiceItems.add(item);
                     addDynamicItemView(item);
                     calculateInvoiceTotal();
+
+                    if (cbSaveToProducts.isChecked()) {
+                        Product newProd = new Product(itemName, price, 0, "");
+                        LocalDatabaseHelper.saveProductLocally(activity_create_invoice.this, newProd);
+                        FirebaseHelper.getInstance().saveProduct(newProd, task -> {
+                            if (task.isSuccessful() && task.getResult() != null) {
+                                LocalDatabaseHelper.deleteProductLocally(activity_create_invoice.this, newProd.getId());
+                                newProd.setId(task.getResult().getId());
+                                LocalDatabaseHelper.saveProductLocally(activity_create_invoice.this, newProd);
+                            }
+                        });
+                    }
                 })
                 .setNegativeButton("Cancel", null)
                 .show();

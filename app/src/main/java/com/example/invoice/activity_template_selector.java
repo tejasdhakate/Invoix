@@ -64,6 +64,25 @@ public class activity_template_selector extends AppCompatActivity {
 
                 invoice.setTemplate(selectedTemplate);
 
+                // Safely decrement stock for any saved products used in this invoice (floor at 0)
+                if (invoice.getItems() != null) {
+                    for (InvoiceItem item : invoice.getItems()) {
+                        int qty = 1;
+                        String n = item.getName();
+                        if (n != null && n.matches(".*\\(x\\d+\\)$")) {
+                            try {
+                                String num = n.substring(n.lastIndexOf("(x") + 2, n.length() - 1);
+                                qty = Math.max(1, Integer.parseInt(num));
+                            } catch (Exception ignored) {}
+                        }
+                        Product updated = LocalDatabaseHelper.decrementProductStockByName(
+                                activity_template_selector.this, n, qty);
+                        if (updated != null) {
+                            FirebaseHelper.getInstance().updateProduct(updated, t -> {});
+                        }
+                    }
+                }
+
                 // Save to Firestore
                 FirebaseHelper.getInstance().saveInvoice(invoice, task -> {
                     btnConfirmTemplate.setEnabled(true);

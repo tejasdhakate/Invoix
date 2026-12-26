@@ -206,6 +206,7 @@ public class activity_dashboard extends AppCompatActivity {
 
         // Initialize Bottom Navigation Views
         View llBottomHome = findViewById(R.id.llBottomHome);
+        View llBottomProducts = findViewById(R.id.llBottomProducts);
         View llBottomCreate = findViewById(R.id.llBottomCreate);
         View llBottomSettings = findViewById(R.id.llBottomSettings);
 
@@ -213,6 +214,15 @@ public class activity_dashboard extends AppCompatActivity {
             llBottomHome.setOnClickListener(v -> {
                 animateTabClick(v);
                 refreshDashboardData();
+            });
+        }
+        if (llBottomProducts != null) {
+            llBottomProducts.setOnClickListener(v -> {
+                animateTabClick(v);
+                v.postDelayed(() -> {
+                    Intent intent = new Intent(activity_dashboard.this, activity_products.class);
+                    startActivity(intent);
+                }, 220);
             });
         }
         if (llBottomCreate != null) {

@@ -131,4 +131,41 @@ public class FirebaseHelper {
                 .update("status", status)
                 .addOnCompleteListener(listener);
     }
+
+    // ==================== PRODUCTS / INVENTORY ====================
+
+    public void saveProduct(Product product, OnCompleteListener<DocumentReference> listener) {
+        String uid = getCurrentUserUid();
+        if (uid == null) return;
+
+        db.collection("users").document(uid).collection("products").add(product).addOnCompleteListener(listener);
+    }
+
+    public void updateProduct(Product product, OnCompleteListener<Void> listener) {
+        String uid = getCurrentUserUid();
+        if (uid == null || product == null || product.getId() == null || product.getId().startsWith("local_")) return;
+
+        db.collection("users").document(uid).collection("products").document(product.getId())
+                .set(product)
+                .addOnCompleteListener(listener);
+    }
+
+    public void getProducts(OnCompleteListener<QuerySnapshot> listener) {
+        String uid = getCurrentUserUid();
+        if (uid == null) return;
+
+        db.collection("users").document(uid).collection("products")
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .get()
+                .addOnCompleteListener(listener);
+    }
+
+    public void deleteProduct(String productId, OnCompleteListener<Void> listener) {
+        String uid = getCurrentUserUid();
+        if (uid == null || productId == null || productId.startsWith("local_")) return;
+
+        db.collection("users").document(uid).collection("products").document(productId)
+                .delete()
+                .addOnCompleteListener(listener);
+    }
 }
