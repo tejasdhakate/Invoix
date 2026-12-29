@@ -238,17 +238,19 @@
             </LinearLayout>
         </LinearLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveSettings"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="Save Changes"
             android:textAllCaps="false"
             android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="@color/invoix_on_primary"
-            android:background="@drawable/button_gradient"
-            app:backgroundTint="@null"
+            app:backgroundTint="@color/invoix_primary"
+            app:cornerRadius="14dp"
             android:layout_marginBottom="16dp" />
 
     </LinearLayout>

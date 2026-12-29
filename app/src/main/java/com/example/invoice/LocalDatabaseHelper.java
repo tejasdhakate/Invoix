@@ -80,22 +80,29 @@ public class LocalDatabaseHelper {
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject obj = arr.getJSONObject(i);
                 Invoice inv = new Invoice();
-                inv.setId(obj.getString("id"));
-                inv.setInvoiceNumber(obj.getString("invoiceNumber"));
-                inv.setClientName(obj.getString("clientName"));
-                inv.setClientEmail(obj.getString("clientEmail"));
-                inv.setDueDate(obj.getString("dueDate"));
-                inv.setTaxRate(obj.getDouble("taxRate"));
-                inv.setTotalAmount(obj.getDouble("totalAmount"));
-                inv.setStatus(obj.getString("status"));
-                inv.setTemplate(obj.getString("template"));
-                inv.setCreatedAt(obj.getLong("createdAt"));
+                inv.setId(obj.optString("id", ""));
+                inv.setInvoiceNumber(obj.optString("invoiceNumber", ""));
+                inv.setClientName(obj.optString("clientName", ""));
+                inv.setClientEmail(obj.optString("clientEmail", ""));
+                inv.setDueDate(obj.optString("dueDate", ""));
+                inv.setTaxRate(obj.optDouble("taxRate", 0));
+                inv.setTotalAmount(obj.optDouble("totalAmount", 0));
+                inv.setStatus(obj.optString("status", "Pending"));
+                inv.setTemplate(obj.optString("template", "classic"));
+                inv.setCreatedAt(obj.optLong("createdAt", System.currentTimeMillis()));
+                inv.setBusinessName(obj.optString("businessName", ""));
+                inv.setBusinessAddress(obj.optString("businessAddress", ""));
+                inv.setBusinessPhone(obj.optString("businessPhone", ""));
+                inv.setBusinessTaxId(obj.optString("businessTaxId", ""));
+                inv.setBusinessLogoBase64(obj.optString("businessLogoBase64", ""));
 
-                JSONArray itemsArr = obj.getJSONArray("items");
+                JSONArray itemsArr = obj.optJSONArray("items");
                 List<InvoiceItem> items = new ArrayList<>();
-                for (int j = 0; j < itemsArr.length(); j++) {
-                    JSONObject itemObj = itemsArr.getJSONObject(j);
-                    items.add(new InvoiceItem(itemObj.getString("name"), itemObj.getDouble("price")));
+                if (itemsArr != null) {
+                    for (int j = 0; j < itemsArr.length(); j++) {
+                        JSONObject itemObj = itemsArr.getJSONObject(j);
+                        items.add(new InvoiceItem(itemObj.optString("name", ""), itemObj.optDouble("price", 0)));
+                    }
                 }
                 inv.setItems(items);
                 list.add(inv);
@@ -120,8 +127,13 @@ public class LocalDatabaseHelper {
                 obj.put("taxRate", inv.getTaxRate());
                 obj.put("totalAmount", inv.getTotalAmount());
                 obj.put("status", inv.getStatus());
-                obj.put("template", inv.getTemplate());
+                obj.put("template", inv.getTemplate() != null && !inv.getTemplate().isEmpty() ? inv.getTemplate() : "classic");
                 obj.put("createdAt", inv.getCreatedAt());
+                obj.put("businessName", inv.getBusinessName() != null ? inv.getBusinessName() : "");
+                obj.put("businessAddress", inv.getBusinessAddress() != null ? inv.getBusinessAddress() : "");
+                obj.put("businessPhone", inv.getBusinessPhone() != null ? inv.getBusinessPhone() : "");
+                obj.put("businessTaxId", inv.getBusinessTaxId() != null ? inv.getBusinessTaxId() : "");
+                obj.put("businessLogoBase64", inv.getBusinessLogoBase64() != null ? inv.getBusinessLogoBase64() : "");
 
                 JSONArray itemsArr = new JSONArray();
                 for (InvoiceItem item : inv.getItems()) {

@@ -13,10 +13,13 @@
         <item name="colorOutline">@color/invoix_outline_subtle</item>
         <item name="android:colorBackground">@color/invoix_bg</item>
         <item name="android:windowBackground">@color/invoix_bg</item>
+        <item name="android:statusBarColor">@color/invoix_bg</item>
+        <item name="android:navigationBarColor">@color/invoix_surface_nav</item>
         <item name="android:textColorPrimary">@color/invoix_text_primary</item>
         <item name="android:textColorSecondary">@color/invoix_text_secondary</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
         <item name="android:fontFamily">@font/inter</item>
         <item name="fontFamily">@font/inter</item>
     </style>

@@ -190,10 +190,8 @@ public class activity_view_invoice extends AppCompatActivity {
         super.onResume();
         if (printLaunched) {
             printLaunched = false;
-            Intent intent = new Intent(this, activity_dashboard.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
+            LocalDatabaseHelper.saveInvoiceLocally(this, invoice);
+            Toast.makeText(this, "Invoice saved with template: " + (invoice.getTemplate() != null ? invoice.getTemplate() : "classic"), Toast.LENGTH_SHORT).show();
         }
     }
 

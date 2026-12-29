@@ -33,6 +33,7 @@
         </FrameLayout>
 
         <TextView
+            android:id="@+id/tvSplashTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_title_invoix"
@@ -42,6 +43,7 @@
             android:textColor="@color/invoix_text_primary" />
 
         <TextView
+            android:id="@+id/tvSplashTagline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_tagline"
@@ -51,6 +53,21 @@
             android:letterSpacing="0.18"
             android:layout_marginTop="6dp" />
     </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="160dp"
+        android:layout_height="4dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="66dp"
+        android:background="@color/invoix_secondary_container">
+
+        <View
+            android:id="@+id/viewSplashProgress"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/invoix_primary" />
+    </FrameLayout>
 
     <TextView
         android:layout_width="wrap_content"

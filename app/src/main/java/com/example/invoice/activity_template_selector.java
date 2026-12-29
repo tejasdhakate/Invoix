@@ -41,8 +41,9 @@ public class activity_template_selector extends AppCompatActivity {
         llTemplateCompact = findViewById(R.id.llTemplateCompact);
         btnConfirmTemplate = findViewById(R.id.btnConfirmTemplate);
 
-        // Highlight default template
-        selectTemplate("classic");
+        // Highlight last saved preferred template (defaults to classic)
+        String lastTpl = getSharedPreferences("InvoixPrefs", MODE_PRIVATE).getString("lastSelectedTemplate", "classic");
+        selectTemplate(lastTpl);
 
         // Action: Click Template Card -> Select and highlight
         if (llTemplateClassic != null) {
@@ -63,6 +64,10 @@ public class activity_template_selector extends AppCompatActivity {
                 btnConfirmTemplate.setText("Generating...");
 
                 invoice.setTemplate(selectedTemplate);
+                getSharedPreferences("InvoixPrefs", MODE_PRIVATE)
+                        .edit()
+                        .putString("lastSelectedTemplate", selectedTemplate)
+                        .apply();
 
                 // Safely decrement stock for any saved products used in this invoice (floor at 0)
                 if (invoice.getItems() != null) {

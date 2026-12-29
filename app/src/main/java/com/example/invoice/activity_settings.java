@@ -71,7 +71,7 @@ public class activity_settings extends AppCompatActivity {
 
                 int currentSavedMode = prefs.getInt("themeMode", 0);
                 if (selectedThemeMode != currentSavedMode) {
-                    prefs.edit().putInt("themeMode", selectedThemeMode).apply();
+                    prefs.edit().putInt("themeMode", selectedThemeMode).commit();
                     if (selectedThemeMode == 1) {
                         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
                     } else if (selectedThemeMode == 2) {
@@ -79,6 +79,7 @@ public class activity_settings extends AppCompatActivity {
                     } else {
                         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
                     }
+                    recreate();
                 }
             });
         }
