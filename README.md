@@ -1,94 +1,36 @@
-# 🚀 Invoix
+# Invoix
 
-> **CREATE. SEND. GET PAID.**
+Modern Android invoicing & business billing app built with Material 3, Firebase Auth (Email + Google Sign-In), Cloud Firestore sync, customizable invoice templates, and true-black dark mode.
 
-A modern Android invoice management application built for **freelancers, startups, and small businesses**. Invoix helps users create professional invoices, manage clients, track payments, and monitor business performance through a clean and intuitive interface.
+**Latest Release:** [Download Invoix APK (v1.0.0 / v1.1.0)](https://github.com/tejasdhakate/Invoix/releases/tag/v1.0.0)
 
----
+## App Screens Showcase
 
-## 📸 Latest UI Redesign (Fern Green Edition)
+![Invoix All Screens Showcase](Screenshots/redesign/invoix_all_screens_showcase.png)
 
-See [`UI_REDESIGN.md`](UI_REDESIGN.md) for the full design overview and [`DESIGN.md`](DESIGN.md) for Material 3 light/dark tokens.  
-Interactive canvas: [Invoix Mobile App Redesign on Stitch](https://stitch.google.com/projects/2369342948795315331)
-
-![Invoix Redesigned Screens Showcase](Screenshots/redesign/invoix_all_screens_showcase.png)
+## Screenshots
 
 | Login | Dashboard | Create Invoice |
 | :---: | :---: | :---: |
-| ![Login](Screenshots/redesign/invoix_01_login.png) | ![Dashboard](Screenshots/redesign/invoix_02_dashboard.png) | ![Create Invoice](Screenshots/redesign/invoix_03_create_invoice.png) |
+| <img src="Screenshots/redesign/invoix_01_login.png" width="230" alt="Invoix Login" /> | <img src="Screenshots/redesign/invoix_02_dashboard.png" width="230" alt="Invoix Dashboard" /> | <img src="Screenshots/redesign/invoix_03_create_invoice.png" width="230" alt="Invoix Create Invoice" /> |
 
 | Choose Template | View Invoice | Settings |
 | :---: | :---: | :---: |
-| ![Choose Template](Screenshots/redesign/invoix_04_choose_template.png) | ![View Invoice](Screenshots/redesign/invoix_05_view_invoice.png) | ![Settings](Screenshots/redesign/invoix_06_settings.png) |
+| <img src="Screenshots/redesign/invoix_04_choose_template.png" width="230" alt="Invoix Template Selector" /> | <img src="Screenshots/redesign/invoix_05_view_invoice.png" width="230" alt="Invoix View Invoice" /> | <img src="Screenshots/redesign/invoix_06_settings.png" width="230" alt="Invoix Settings" /> |
 
----
+## Invoice Templates
 
-## 🧾 3 Distinct PDF Billing Templates
-
-Each template now generates a completely distinct HTML/PDF layout (also previewed live inside the app before printing/PDF export):
-
-![3 Distinct Invoice Layouts Comparison](Screenshots/templates/templates_comparison_3up.png)
+![Invoix Invoice Templates Comparison](Screenshots/templates/templates_comparison_3up.png)
 
 | Classic Executive | Modern Minimal | Compact Receipt |
 | :---: | :---: | :---: |
-| ![Classic Executive](Screenshots/templates/template_01_classic_executive.png) | ![Modern Minimal](Screenshots/templates/template_02_modern_minimal.png) | ![Compact Receipt](Screenshots/templates/template_03_compact_receipt.png) |
+| <img src="Screenshots/templates/template_01_classic_executive.png" width="220" alt="Classic Executive Template" /> | <img src="Screenshots/templates/template_02_modern_minimal.png" width="220" alt="Modern Minimal Template" /> | <img src="Screenshots/templates/template_03_compact_receipt.png" width="220" alt="Compact Receipt Template" /> |
 
----
-
-# ✨ Features
-
-- 📄 Create professional invoices
-- 📦 **Products & Stock Management** — pre-add items, track stock (shows `0` / Out of Stock), quick `−` / `+` restocking, search & filters, and pick directly while creating invoices
-- 🧾 **3 Distinct PDF Billing Templates** — *Classic Executive*, *Modern Minimal*, and *Compact Receipt* (live preview + PDF export)
-- 👥 Manage clients
-- 💰 Track paid & pending invoices
-- 📊 Dashboard with business analytics
-- 🧾 Multiple invoice items
-- 💸 Tax & discount calculation
-- 📅 Due date management
-- 🌍 Multi-currency support
-- 🏢 Business profile management
-- 🔐 Secure Firebase Authentication
-- ☁ Firebase Cloud Database
-- 🎨 Beautiful Material Design UI
-- 🌙 Dark Theme Support
-
----
-
-# 🛠 Tech Stack
-
-| Technology | Used |
-|------------|------|
-| Language | Java |
-| UI | XML |
-| IDE | Android Studio |
-| Authentication | Firebase Authentication |
-| Database | Firebase Realtime Database / Cloud Firestore |
-| Storage | Firebase Storage |
-| Version Control | Git & GitHub |
-
----
-
-
-# 👨‍💻 Author
-
-**Tejas Dhakate**
-
-🎓 Computer Engineering Student  
-🏫 Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU)
-
-- GitHub: https://github.com/tejasdhakate62-dev
-- Portfolio: https://tejasdhakate.vercel.app/
-- Email: tejasdhakate62@gmail.com
-
----
-
-# ⭐ Support
-
-If you like this project, consider giving it a ⭐ on GitHub.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+## Features
+- **Firebase Auth & Google Sign-In:** Email/Password + full-color **Continue with Google** on both Login and Create Account screens
+- **Business Profile & Cloud Sync:** Store Business Name, Address, Phone, Tax ID, and Logo with Firebase Firestore sync and local offline fallback
+- **3 Professional Invoice Templates:** **Classic Executive**, **Modern Minimal**, and **Compact Receipt** with persistent template saving across prints
+- **Products & Stock Management:** Add/edit/delete catalog items with automatic stock deduction when creating invoices
+- **Dashboard & Status Tracking:** Recent invoices, quick search, revenue summary, and Paid/Pending status updates
+- **Print & Share:** Crisp WebView invoice preview with Android Print/PDF export (`A4` / `A5`) and plain-text sharing
+- **Animated Splash & True Black Dark Mode:** Smooth bounce + progress splash animation, System/Light/Dark theme toggle, and MIUI-safe true-black (`#0A0D0A`) + Fern Green (`#86C65C`) dark palette with high-contrast selected states
