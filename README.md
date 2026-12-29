@@ -4,6 +4,12 @@ Modern Android invoicing & business billing app built with Material 3, Firebase 
 
 **Latest Release:** [Download Invoix APK (v1.0.0 / v1.1.0)](https://github.com/tejasdhakate/Invoix/releases/tag/v1.0.0)
 
+## Live Device Screenshots (Dark Mode)
+
+| Animated Splash Screen | Products & Stock |
+| :---: | :---: |
+| <img src="Screenshots/live/live_splash.png" width="230" alt="Invoix Live Splash" /> | <img src="Screenshots/live/live_home.png" width="230" alt="Invoix Live Products & Stock" /> |
+
 ## App Screens Showcase
 
 ![Invoix All Screens Showcase](Screenshots/redesign/invoix_all_screens_showcase.png)
