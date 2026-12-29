@@ -95,8 +95,14 @@ public class activity_products extends AppCompatActivity {
     }
 
     private void updateFilterPills() {
-        int activeText = getResources().getColor(R.color.invoix_on_primary, getTheme());
-        int inactiveText = getResources().getColor(R.color.invoix_text_secondary, getTheme());
+        boolean isNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        int activeText = isNight
+                ? android.graphics.Color.WHITE
+                : getResources().getColor(R.color.invoix_on_primary, getTheme());
+        int inactiveText = isNight
+                ? android.graphics.Color.parseColor("#C8D4C2")
+                : getResources().getColor(R.color.invoix_text_secondary, getTheme());
 
         TextView[] tabs = {tabProdAll, tabProdInStock, tabProdOutOfStock};
         String[] keys = {"ALL", "IN", "OUT"};

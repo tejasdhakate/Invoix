@@ -504,9 +504,13 @@ public class activity_dashboard extends AppCompatActivity {
         tabFilterPaid.setTextSize(12);
         tabFilterPending.setTextSize(12);
 
-        // Reset colors
-        int inactiveColor = getResources().getColor(R.color.invoix_text_secondary, getTheme());
-        int activeColor = getResources().getColor(R.color.invoix_on_primary, getTheme());
+        // Reset colors (separate high-contrast colors for Dark Mode; Light Mode untouched)
+        int inactiveColor = isNight
+                ? android.graphics.Color.parseColor("#C8D4C2")
+                : getResources().getColor(R.color.invoix_text_secondary, getTheme());
+        int activeColor = isNight
+                ? android.graphics.Color.WHITE
+                : getResources().getColor(R.color.invoix_on_primary, getTheme());
 
         tabFilterAll.setTextColor(inactiveColor);
         tabFilterAll.setTypeface(null, android.graphics.Typeface.NORMAL);
@@ -569,8 +573,12 @@ public class activity_dashboard extends AppCompatActivity {
         boolean isNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
 
-        int inactiveColor = getResources().getColor(R.color.invoix_text_secondary, getTheme());
-        int activeColor = getResources().getColor(R.color.invoix_on_primary, getTheme());
+        int inactiveColor = isNight
+                ? android.graphics.Color.parseColor("#C8D4C2")
+                : getResources().getColor(R.color.invoix_text_secondary, getTheme());
+        int activeColor = isNight
+                ? android.graphics.Color.WHITE
+                : getResources().getColor(R.color.invoix_on_primary, getTheme());
 
         // Reset all
         tabFilterAll.setTextColor(inactiveColor);
